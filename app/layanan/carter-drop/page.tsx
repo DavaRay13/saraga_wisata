@@ -151,11 +151,11 @@ export default function LayananCarterDropPage() {
   return (
     <div className="bg-warm-50 min-h-screen">
       {/* Immersive Side-Form Hero Section */}
-      <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 bg-gradient-to-b from-warm-950 via-sagara-950 to-warm-950 text-white overflow-hidden">
+      <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 bg-gradient-to-b from-warm-950 via-red-950 to-warm-950 text-white overflow-hidden">
         {/* Ambient Glow & Radial Mesh */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-1/3 w-[600px] h-[600px] rounded-full bg-amber-500/10 blur-[140px]" />
-          <div className="absolute bottom-0 left-10 w-[450px] h-[450px] rounded-full bg-sagara-500/15 blur-[120px]" />
+          <div className="absolute top-0 right-1/3 w-[600px] h-[600px] rounded-full bg-red-500/15 blur-[140px]" />
+          <div className="absolute bottom-0 left-10 w-[450px] h-[450px] rounded-full bg-rose-600/15 blur-[120px]" />
           <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.03]" />
         </div>
 
@@ -164,18 +164,18 @@ export default function LayananCarterDropPage() {
             
             {/* LEFT COLUMN: Compact Side Form (Takes 5/12 columns on desktop) */}
             <div className="lg:col-span-5 xl:col-span-5 order-2 lg:order-1">
-              <div className="bg-white/10 backdrop-blur-xl border border-amber-400/30 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+              <div className="bg-white/10 border border-red-400/30 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between border-b border-white/15 pb-3">
                   <div>
-                    <span className="text-[10px] font-black text-amber-300 uppercase tracking-widest flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[10px] font-black text-red-300 uppercase tracking-widest flex items-center gap-1">
+                      <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
                       RESERVASI QUICK DROP
                     </span>
                     <h3 className="text-base font-extrabold text-white mt-0.5">
                       Pesan Carter Privat
                     </h3>
                   </div>
-                  <span className="text-xs bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full font-extrabold">
+                  <span className="text-xs bg-red-500/20 text-red-300 border border-red-400/40 px-2.5 py-1 rounded-full font-extrabold">
                     All-In
                   </span>
                 </div>
@@ -190,7 +190,7 @@ export default function LayananCarterDropPage() {
                       placeholder="Nama Lengkap Anda"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-amber-400 transition-all"
+                      className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-red-400 transition-all"
                       required
                     />
                   </div>
@@ -204,7 +204,7 @@ export default function LayananCarterDropPage() {
                       placeholder="0812xxxxxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-amber-400 transition-all"
+                      className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-red-400 transition-all"
                       required
                     />
                   </div>
@@ -219,7 +219,7 @@ export default function LayananCarterDropPage() {
                         placeholder="Alamat Jemput"
                         value={pickupAddr}
                         onChange={(e) => setPickupAddr(e.target.value)}
-                        className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-amber-400 transition-all"
+                        className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-red-400 transition-all"
                         required
                       />
                     </div>
@@ -232,7 +232,7 @@ export default function LayananCarterDropPage() {
                         placeholder="Alamat Tujuan"
                         value={dropoffAddr}
                         onChange={(e) => setDropoffAddr(e.target.value)}
-                        className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-amber-400 transition-all"
+                        className="w-full bg-white/15 border border-white/20 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-red-400 transition-all"
                         required
                       />
                     </div>
@@ -273,7 +273,7 @@ export default function LayananCarterDropPage() {
                     <select
                       value={vehicle}
                       onChange={(e) => setVehicle(e.target.value)}
-                      className="w-full bg-warm-900 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-amber-300 focus:outline-none focus:border-amber-400 cursor-pointer"
+                      className="w-full bg-warm-900 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-red-300 focus:outline-none focus:border-red-400 cursor-pointer"
                     >
                       {fleetOptions.map((f) => (
                         <option key={f} value={f} className="bg-warm-950 text-white">
@@ -288,7 +288,7 @@ export default function LayananCarterDropPage() {
                     disabled={!isFormValid}
                     className={`w-full mt-2 font-extrabold text-xs py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 ${
                       isFormValid
-                        ? "bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-sagara-950 cursor-pointer active:scale-95 shadow-amber-500/20"
+                        ? "bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white cursor-pointer active:scale-95 shadow-red-600/20"
                         : "bg-white/20 text-white/50 cursor-not-allowed"
                     }`}
                   >
@@ -302,7 +302,7 @@ export default function LayananCarterDropPage() {
             {/* RIGHT COLUMN: DOMINANT Visual Showcase (Takes 7 columns on desktop) */}
             <div className="lg:col-span-7 xl:col-span-7 order-1 lg:order-2 space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-amber-300 border border-white/15 text-[11px] font-extrabold uppercase tracking-widest mb-3">
+                <div className="inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 rounded-full text-red-300 border border-white/15 text-[11px] font-extrabold uppercase tracking-widest mb-3">
                   <span>🚖</span> LAYANAN EXCLUSIVE CARTER DROP PRIVAT
                 </div>
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">

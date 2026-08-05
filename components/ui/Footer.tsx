@@ -16,13 +16,13 @@ export default function Footer() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
-          
+
           {/* Brand & Overview (4 Cols) */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-block">
               <SaragaLogo isDarkBg={true} />
             </Link>
-            
+
             <p className="text-warm-300 text-xs sm:text-sm leading-relaxed max-w-sm">
               Layanan profesional shuttle travel harian, carter privat drop 1-arah, sewa mobil + driver, dan pengiriman paket kilat sama-day door-to-door antar kota.
             </p>
@@ -106,11 +106,11 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2.5 pt-1 text-xs text-warm-300">
                 <span className="text-amber-400">✉️</span>
-                <span>cs@sagarawisata.id</span>
+                <a href="mailto:saragawisata@gmail.com" className="hover:text-amber-300 transition-colors">saragawisata@gmail.com</a>
               </li>
               <li className="flex items-start gap-2.5 text-xs text-warm-300">
                 <span className="text-amber-400">📍</span>
-                <span>Kantor Layanan Shuttle &amp; Carter Door-to-Door Antar Kota</span>
+                <span>Kantor Layanan Agency &amp; Carter Door-to-Door Antar Kota</span>
               </li>
             </ul>
           </div>
