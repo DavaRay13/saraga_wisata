@@ -95,8 +95,8 @@ export default function LayananRegulerPage() {
     destination: effectiveDestination,
     date: date || today,
     passengers,
-    operator: "Saraga Executive Class",
-    vehicle: "Toyota Hiace Premio",
+    operator: "Saraga Wisata Travel",
+    vehicle: "Disesuaikan Armada",
     depTime: `${selectedSession} / Fleksibel WA`,
     name: name || "Pelanggan Travel",
     phone: phone || "-",
@@ -165,8 +165,8 @@ export default function LayananRegulerPage() {
               <span className="bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-full text-xs font-extrabold text-warm-100 flex items-center gap-1.5">
                 <span className="text-amber-400">⚡</span> Pasti Berangkat 4 Sesi
               </span>
-              <span className="bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-full text-xs font-extrabold text-warm-100 flex items-center gap-1.5">
-                <span className="text-amber-400">✨</span> Hiace Premio Executive
+              <span className="bg-white/10 border border-white/15 px-3 py-1.5 rounded-full text-xs font-extrabold text-warm-100 flex items-center gap-1.5">
+                <span className="text-amber-400">✨</span> Armada Nyaman & Terawat
               </span>
             </div>
           </div>
@@ -204,7 +204,7 @@ export default function LayananRegulerPage() {
                       Penjemputan Presisi di Depan Rumah Anda
                     </h3>
                     <p className="text-xs sm:text-sm text-warm-200 font-medium mt-1">
-                      Armada Toyota Hiace Premio Executive • Driver Ramah &amp; Berpengalaman
+                      Driver Profesional Berpengalaman • Armada Disesuaikan Ketersediaan
                     </p>
                   </div>
                 </div>
@@ -454,9 +454,9 @@ export default function LayananRegulerPage() {
           </div>
           <div className="bg-white p-6 rounded-2xl border border-warm-200 shadow-sm">
             <span className="text-3xl mb-2 block">✨</span>
-            <h3 className="font-extrabold text-warm-900 text-base">Armada Hiace Premio</h3>
+            <h3 className="font-extrabold text-warm-900 text-base">Armada Nyaman & Terawat</h3>
             <p className="text-warm-500 text-xs mt-2 leading-relaxed">
-              Kendaraan executive lengkap dengan AC double blower, colokan USB, reclining seat, dan air minum gratis.
+              Kendaraan kami dijaga kebersihannya, kenyamanannya, dan dirawat secara berkala. Jenis armada disesuaikan ketersediaan dan kapasitas perjalanan.
             </p>
           </div>
         </div>

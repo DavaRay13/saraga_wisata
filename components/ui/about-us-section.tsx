@@ -50,9 +50,9 @@ export default function AboutUsSection() {
     {
       icon: <Compass className="w-6 h-6" />,
       secondaryIcon: <Sparkles className="w-4 h-4 absolute -top-1 -right-1 text-amber-500" />,
-      title: "Filosofi Sagara",
+      title: "Filosofi Saraga",
       description:
-        "Diambil dari kata Sansekerta 'Sagara' yang berarti lautan. Melambangkan perjalanan yang luas, aliran pelayanan yang lancar, dan komitmen tak terbatas.",
+        "\"Saraga\" adalah singkatan dari Satu Rasa, Gaya Berpindah — mencerminkan komitmen kami bahwa setiap perjalanan adalah pengalaman tunggal yang utuh: nyaman, aman, dan selalu terasa seperti perjalanan pertama yang menyenangkan.",
       position: "left",
     },
     {
