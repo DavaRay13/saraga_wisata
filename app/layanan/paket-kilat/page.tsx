@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import WhatsAppTicketModal from "@/components/WhatsAppTicketModal";
@@ -69,7 +69,7 @@ export default function LayananPaketKilatPage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            
+
             {/* LEFT COLUMN: Compact Side Resi Form (5/12 columns) */}
             <div className="lg:col-span-5 xl:col-span-5 order-2 lg:order-1">
               <div className="bg-white/10 backdrop-blur-xl border border-emerald-400/30 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
@@ -208,11 +208,10 @@ export default function LayananPaketKilatPage() {
                   <button
                     type="submit"
                     disabled={!isFormValid}
-                    className={`w-full mt-2 font-extrabold text-xs py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 ${
-                      isFormValid
+                    className={`w-full mt-2 font-extrabold text-xs py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 ${isFormValid
                         ? "bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white cursor-pointer active:scale-95 shadow-emerald-600/20"
                         : "bg-white/20 text-white/50 cursor-not-allowed"
-                    }`}
+                      }`}
                   >
                     <span>💬</span>
                     <span>Kirim Resi via WA Admin</span>
@@ -247,11 +246,11 @@ export default function LayananPaketKilatPage() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-transparent to-black/20" />
-                  
+
                   {/* Top Overlay Badge */}
                   <div className="absolute top-4 left-4 flex items-center gap-2">
                     <span className="bg-sagara-950/90 backdrop-blur-md text-emerald-300 border border-emerald-400/40 text-[11px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
-                      ★ SAGARA EXPRESS PARCEL
+                      ★ SARAGA EXPRESS PARCEL
                     </span>
                   </div>
 
