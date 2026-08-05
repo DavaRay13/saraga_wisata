@@ -16,25 +16,15 @@ import {
   Shield,
   Truck,
 } from "lucide-react";
-import { motion, useScroll, useTransform, useInView, useSpring, type Variants } from "framer-motion";
+import { motion, useInView, useSpring, useTransform, type Variants } from "framer-motion";
 import Link from "next/link";
 
 export default function AboutUsSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(sectionRef, { once: false, amount: 0.1 });
-  const isStatsInView = useInView(statsRef, { once: false, amount: 0.3 });
-
-  // Parallax effect for decorative elements
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -50]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 50]);
-  const rotate1 = useTransform(scrollYProgress, [0, 1], [0, 20]);
-  const rotate2 = useTransform(scrollYProgress, [0, 1], [0, -20]);
+  // once:true — animate only when enters view, never re-run (better for mobile)
+  const isInView = useInView(sectionRef, { once: true, amount: 0.1 });
+  const isStatsInView = useInView(statsRef, { once: true, amount: 0.3 });
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -120,40 +110,9 @@ export default function AboutUsSection() {
       ref={sectionRef}
       className="w-full py-24 px-4 bg-gradient-to-b from-warm-50 to-warm-100/30 text-warm-900 overflow-hidden relative"
     >
-      {/* Decorative background elements */}
-      <motion.div
-        className="absolute top-20 left-10 w-64 h-64 rounded-full bg-sagara-500/5 blur-3xl"
-        style={{ y: y1, rotate: rotate1 }}
-      />
-      <motion.div
-        className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-amber-500/5 blur-3xl"
-        style={{ y: y2, rotate: rotate2 }}
-      />
-      <motion.div
-        className="absolute top-1/2 left-1/4 w-4 h-4 rounded-full bg-sagara-500/30"
-        animate={{
-          y: [0, -15, 0],
-          opacity: [0.5, 1, 0.5],
-        }}
-        transition={{
-          duration: 3,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "easeInOut",
-        }}
-      />
-      <motion.div
-        className="absolute bottom-1/3 right-1/4 w-6 h-6 rounded-full bg-amber-500/30"
-        animate={{
-          y: [0, 20, 0],
-          opacity: [0.5, 1, 0.5],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Number.POSITIVE_INFINITY,
-          ease: "easeInOut",
-          delay: 1,
-        }}
-      />
+      {/* Decorative background elements — static on mobile, no parallax */}
+      <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-sagara-500/5 hidden md:block" />
+      <div className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-amber-500/5 hidden md:block" />
 
       <motion.div
         className="container mx-auto max-w-6xl relative z-10"
@@ -244,21 +203,19 @@ export default function AboutUsSection() {
                 transition={{ duration: 0.8, delay: 0.6 }}
               ></motion.div>
 
-              {/* Floating accent elements */}
+              {/* Floating accent elements — no parallax scroll transform */}
               <motion.div
                 className="absolute -top-4 -right-8 w-16 h-16 rounded-full bg-sagara-500/10"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.9 }}
-                style={{ y: y1 }}
-              ></motion.div>
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.9 }}
+              />
               <motion.div
                 className="absolute -bottom-6 -left-10 w-20 h-20 rounded-full bg-amber-500/10"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 1.1 }}
-                style={{ y: y2 }}
-              ></motion.div>
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: 1.1 }}
+              />
             </motion.div>
           </div>
 
@@ -384,18 +341,17 @@ interface StatCounterProps {
 
 function StatCounter({ icon, value, label, suffix, delay }: StatCounterProps) {
   const countRef = useRef(null);
-  const isInView = useInView(countRef, { once: false });
+  // once:true — count animates once, avoids repeated spring on every scroll
+  const isInView = useInView(countRef, { once: true });
 
   const springValue = useSpring(0, {
-    stiffness: 50,
-    damping: 15,
+    stiffness: 60,
+    damping: 20,
   });
 
   useEffect(() => {
     if (isInView) {
       springValue.set(value);
-    } else {
-      springValue.set(0);
     }
   }, [isInView, value, springValue]);
 

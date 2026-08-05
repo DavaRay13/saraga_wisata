@@ -83,11 +83,15 @@ export default function Hero() {
         >
           {heroSlides.map((slide, idx) => (
             <SwiperSlide key={idx} className="relative h-full w-full">
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${slide.image})` }}
+              {/* Use native <img> with loading=lazy for better mobile performance */}
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="absolute inset-0 w-full h-full object-cover"
+                loading={idx === 0 ? "eager" : "lazy"}
+                decoding="async"
               />
-              {/* Minimal Top Shadow for Navbar contrast only - NO DARK FILTER OVER PICTURE */}
+              {/* Minimal top shadow for Navbar contrast only */}
               <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/50 to-transparent pointer-events-none" />
             </SwiperSlide>
           ))}

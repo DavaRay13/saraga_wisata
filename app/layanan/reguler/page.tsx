@@ -353,6 +353,33 @@ export default function LayananRegulerPage() {
                   </div>
                 </div>
 
+                {/* Pilih Sesi Keberangkatan — inside form */}
+                <div className="pt-2 border-t border-white/10">
+                  <label className="block text-[10px] font-bold text-amber-300 uppercase tracking-wider mb-2">
+                    🕐 Jadwal Reguler Harian — Pilih Sesi Keberangkatan
+                  </label>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    {departureSessions.map((session) => (
+                      <button
+                        key={session.id}
+                        type="button"
+                        onClick={() => setSelectedSession(session.name)}
+                        className={`flex flex-col items-start gap-0.5 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                          selectedSession === session.name
+                            ? "bg-sagara-600/80 border-amber-400 text-white shadow-md"
+                            : "bg-white/10 border-white/20 text-warm-200 hover:bg-white/20 hover:border-white/30"
+                        }`}
+                      >
+                        <span className="text-base leading-none">{session.icon}</span>
+                        <span className="text-[11px] font-black leading-tight mt-1">{session.name}</span>
+                        <span className={`text-[9px] font-bold leading-tight ${
+                          selectedSession === session.name ? "text-amber-300" : "text-warm-400"
+                        }`}>{session.time}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {/* Submit Action Button */}
                 <div className="pt-2">
                   <button
@@ -369,6 +396,7 @@ export default function LayananRegulerPage() {
                   </button>
                 </div>
               </form>
+
             </div>
           </div>
         </div>
@@ -405,63 +433,7 @@ export default function LayananRegulerPage() {
         </div>
       </section>
 
-      {/* 4 Daily Departure Sessions Cards */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-black text-sagara-600 uppercase tracking-widest block mb-1">
-            JADWAL REGULER HARIAN
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-warm-900 tracking-tight">
-            Pilih Sesi Keberangkatan Anda
-          </h2>
-          <p className="text-warm-500 text-xs sm:text-sm mt-2">
-            Nikmati fleksibilitas jadwal 4 sesi harian dari pagi hingga malam hari sesuai kenyamanan Anda.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {departureSessions.map((session) => (
-            <div
-              key={session.id}
-              onClick={() => setSelectedSession(session.name)}
-              className={`bg-white rounded-3xl p-6 border transition-all duration-300 cursor-pointer flex flex-col justify-between group ${
-                selectedSession === session.name
-                  ? "border-sagara-600 shadow-xl ring-2 ring-sagara-600/30 translate-y-[-4px]"
-                  : "border-warm-200 hover:border-sagara-300 hover:shadow-lg"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-3xl group-hover:scale-110 transition-transform">
-                    {session.icon}
-                  </span>
-                  <span className="text-[10px] bg-amber-100 text-amber-900 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                    {session.badge}
-                  </span>
-                </div>
-
-                <h3 className="font-black text-warm-900 text-lg group-hover:text-sagara-700 transition-colors">
-                  {session.name}
-                </h3>
-                <span className="text-xs font-extrabold text-sagara-600 block mt-0.5">
-                  {session.time}
-                </span>
-
-                <p className="text-warm-500 text-xs mt-3 leading-relaxed">
-                  {session.desc}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-3 border-t border-warm-100 flex items-center justify-between text-xs font-bold">
-                <span className={selectedSession === session.name ? "text-sagara-700 font-extrabold" : "text-warm-400"}>
-                  {selectedSession === session.name ? "✓ Sesi Terpilih" : "Pilih Sesi Ini"}
-                </span>
-                <span className="text-amber-500 font-extrabold">➔</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Highlights Features Grid */}
       <section className="pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

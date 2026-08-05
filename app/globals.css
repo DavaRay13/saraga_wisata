@@ -485,3 +485,82 @@
   opacity: 1;
   transform: scale(1.5);
 }
+
+/* ========================================
+   MOBILE PERFORMANCE OPTIMIZATIONS
+   ======================================== */
+
+/* Disable expensive blur effects on mobile */
+@media (max-width: 768px) {
+  /* Replace backdrop-blur with solid backgrounds — GPU killer on mobile */
+  .backdrop-blur-xl,
+  .backdrop-blur-md,
+  .backdrop-blur-sm,
+  .backdrop-blur {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Disable large blur decorative glows on mobile */
+  [class*="blur-["] {
+    filter: none !important;
+  }
+
+  /* Stop continuous ping animation on mobile — drains battery */
+  .animate-ping {
+    animation: none !important;
+  }
+
+  /* Reduce scroll-triggered blur animations */
+  .word {
+    filter: none !important;
+  }
+
+  /* Promote scroll containers to own GPU layer for smooth scroll */
+  section {
+    transform: translateZ(0);
+    will-change: auto;
+  }
+
+  /* Prevent heavy parallax transforms */
+  [style*="translateY"] {
+    transform: none !important;
+  }
+}
+
+/* Reduce all motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+/* Optimize images for paint performance */
+img {
+  content-visibility: auto;
+}
+
+/* Optimize off-screen sections */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* Smooth scroll at native speed */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
+}

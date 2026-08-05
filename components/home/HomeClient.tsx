@@ -2,12 +2,13 @@
 
 import dynamic from "next/dynamic";
 import Hero from "@/components/home/Hero";
-import AboutUsSection from "@/components/ui/about-us-section";
-import ValueProposition from "@/components/home/ValueProposition";
-import HowItWorks from "@/components/home/HowItWorks";
-import PopularRoutes from "@/components/home/PopularRoutes";
-import CTASection from "@/components/home/CTASection";
 
+// Lazy-load all below-fold sections to improve mobile LCP
+const ValueProposition = dynamic(() => import("@/components/home/ValueProposition"), { ssr: false });
+const HowItWorks = dynamic(() => import("@/components/home/HowItWorks"), { ssr: false });
+const PopularRoutes = dynamic(() => import("@/components/home/PopularRoutes"), { ssr: false });
+const AboutUsSection = dynamic(() => import("@/components/ui/about-us-section"), { ssr: false });
+const CTASection = dynamic(() => import("@/components/home/CTASection"), { ssr: false });
 const FlowingMenu = dynamic(() => import("@/components/FlowingMenu"), { ssr: false });
 const ScrollReveal = dynamic(() => import("@/components/ui/ScrollReveal"), { ssr: false });
 
