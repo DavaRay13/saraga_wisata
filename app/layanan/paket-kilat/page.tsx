@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import WhatsAppTicketModal from "@/components/WhatsAppTicketModal";
@@ -10,6 +10,7 @@ const packageTypes = [
   "📦 Paket Makanan / Kuliner (<5 kg)",
   "📦 Paket Elektronik & Barang (<10 kg)",
   "🚚 Paket Besar / Koli (>15 kg)",
+  "✨ Lain-lain",
 ];
 
 export default function LayananPaketKilatPage() {
@@ -21,6 +22,7 @@ export default function LayananPaketKilatPage() {
   const [phone, setPhone] = useState("");
   const [pickupAddr, setPickupAddr] = useState("");
   const [dropoffAddr, setDropoffAddr] = useState("");
+  const [packageDesc, setPackageDesc] = useState("");
 
   const [isWAModalOpen, setIsWAModalOpen] = useState(false);
   const [ticketData, setTicketData] = useState<TicketData | null>(null);
@@ -32,7 +34,8 @@ export default function LayananPaketKilatPage() {
     phone.trim() !== "" &&
     senderCity.trim() !== "" &&
     receiverCity.trim() !== "" &&
-    date.trim() !== "";
+    date.trim() !== "" &&
+    packageDesc.trim() !== "";
 
   const prepareTicketData = (): TicketData => ({
     serviceType: "paket_kilat",
@@ -42,7 +45,7 @@ export default function LayananPaketKilatPage() {
     passengers: 1,
     operator: "Sagara Express Parcel",
     vehicle: "Travel Shuttle Same-Day",
-    packageType: pkgType,
+    packageType: `${pkgType} (${packageDesc})`,
     name: senderName,
     phone,
     pickupAddr,
@@ -203,6 +206,23 @@ export default function LayananPaketKilatPage() {
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  <div className="space-y-1.5 transition-all duration-300">
+                    <label className="block text-[10px] font-bold text-amber-300 uppercase tracking-wider">
+                      Deskripsi Detail Barang *
+                    </label>
+                    <textarea
+                      rows={2}
+                      placeholder="Sebutkan isi paket secara detail (cth: Kemeja Batik, Ijazah Asli, Laptop ASUS, Sambal Goreng, dll.)"
+                      value={packageDesc}
+                      onChange={(e) => setPackageDesc(e.target.value)}
+                      className="w-full bg-white/15 border border-amber-400/50 rounded-xl px-3 py-2 text-xs font-medium text-white placeholder-warm-400 focus:outline-none focus:border-amber-450 focus:ring-1 focus:ring-amber-400 transition-all"
+                      required
+                    />
+                    <span className="text-[9.5px] text-amber-300 font-semibold leading-normal block">
+                      ⚠️ Dilarang keras mengirim barang ilegal, narkoba, benda mudah meledak/terbakar, senjata, hewan, atau barang curian.
+                    </span>
                   </div>
 
                   <button

@@ -236,7 +236,7 @@ export default function LayananCarterDriverPage() {
             <div className="lg:col-span-7 xl:col-span-7 order-1 lg:order-2 space-y-6">
               <div>
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-rose-300 border border-white/15 text-[11px] font-extrabold uppercase tracking-widest mb-3">
-                  <span>🚘</span> LAYANAN 03 • CARTER MOBIL + DRIVER
+                  <span>🚘</span> LAYANAN CARTER MOBIL + DRIVER
                 </div>
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                   Sewa Mobil + Driver <br className="hidden sm:block" />

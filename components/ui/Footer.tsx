@@ -131,6 +131,10 @@ export default function Footer() {
               Tentang Kami
             </Link>
             <span>•</span>
+            <Link href="/cara-booking" className="hover:text-amber-300 transition-colors">
+              Cara Booking
+            </Link>
+            <span>•</span>
             <Link href="/rute" className="hover:text-amber-300 transition-colors">
               Rute
             </Link>
